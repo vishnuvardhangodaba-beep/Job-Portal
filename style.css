@@ -1,0 +1,273 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+/* HEADER */
+
+header{
+    background:#1e3a8a;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+header h1{
+    margin-bottom:15px;
+}
+
+header input{
+    padding:10px;
+    width:250px;
+    border:none;
+    border-radius:5px;
+}
+
+header button{
+    padding:10px 15px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+    gap:40px;
+}
+
+.dashboard h3{
+    background:white;
+    color:black;
+    padding:10px 20px;
+    border-radius:10px;
+}
+
+/* FILTERS */
+
+.filters{
+    margin-top:20px;
+}
+
+.filters button{
+    margin:5px;
+}
+
+/* JOB CARDS */
+
+#jobContainer{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(300px,1fr));
+
+    gap:20px;
+    padding:30px;
+}
+
+.job-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.job-card h3{
+    color:#1e3a8a;
+    margin-bottom:10px;
+}
+
+.job-card p{
+    margin:8px 0;
+}
+
+.job-card button{
+    margin-top:10px;
+    margin-right:10px;
+    padding:10px 15px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.job-card:hover{
+    transform:translateY(-5px);
+    transition:0.3s;
+}
+
+/* ADMIN PANEL */
+
+.admin-panel{
+    background:white;
+    margin:20px;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.admin-panel h2{
+    margin-bottom:15px;
+}
+
+.admin-panel input,
+.admin-panel textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.admin-panel button{
+    padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* LOGIN */
+
+.login-box{
+    width:350px;
+    background:white;
+    margin:100px auto;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.login-box h1{
+    margin-bottom:20px;
+}
+
+.login-box input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.login-box button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* MODAL */
+
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-box{
+    background:white;
+    padding:25px;
+    width:450px;
+    border-radius:15px;
+}
+
+.close{
+    float:right;
+    font-size:25px;
+    cursor:pointer;
+}
+
+/* APPLICATIONS */
+
+#applicationsList p{
+    background:#f4f6f9;
+    padding:10px;
+    margin:10px 0;
+    border-radius:8px;
+}
+
+/* BUTTON COLORS */
+
+button{
+    background:#2563eb;
+    color:white;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.hero{
+    text-align:center;
+    padding:40px;
+    background:white;
+    margin:20px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.hero h2{
+    color:#1e3a8a;
+    margin-bottom:10px;
+}
+
+.stat-card{
+    background:white;
+    color:black;
+    padding:20px;
+    min-width:180px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.stat-card h2{
+    color:#2563eb;
+    margin-top:10px;
+}
+
+@media(max-width:768px){
+
+    .dashboard{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    header input{
+        width:90%;
+        margin-bottom:10px;
+    }
+
+    .job-card{
+        width:100%;
+    }
+
+    .login-box{
+        width:90%;
+    }
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#1e3a8a;
+    color:white;
+    margin-top:20px;
+}
+
