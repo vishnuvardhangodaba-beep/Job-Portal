@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerBridge | Find Your Dream Job</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="siteNavbar"></div>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+            <div class="container hero-content">
+                <div class="hero-badge">&#10024; Verified Companies &bull; Real-Time Application Tracking</div>
+                <h1>Find Your Dream Job</h1>
+                <p>Explore thousands of curated opportunities across engineering, design, data, finance, and operations from top hiring teams.</p>
+
+                <form id="heroSearchForm" class="hero-search-form">
+                    <div class="search-input-group">
+                        <span>&#128269;</span>
+                        <input type="text" id="heroQuery" placeholder="Job title, skill, or keyword (e.g. Frontend, Node.js)">
+                    </div>
+                    <div class="search-input-group">
+                        <span>&#128205;</span>
+                        <input type="text" id="heroLocation" placeholder="Location (e.g. Hyderabad, Bangalore, Remote)">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Search Jobs</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- STATISTICS SECTION -->
+        <section class="stats-banner">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Open Vacancies</div>
+                        <div class="stat-value" id="statOpenJobs">0</div>
+                        <div class="stat-sub">Actively hiring right now</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Hiring Companies</div>
+                        <div class="stat-value" id="statCompanies">0</div>
+                        <div class="stat-sub">Verified recruiter profiles</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Registered Talent</div>
+                        <div class="stat-value" id="statSeekers">0</div>
+                        <div class="stat-sub">Job seekers on CareerBridge</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Applications Sent</div>
+                        <div class="stat-value" id="statApplications">0</div>
+                        <div class="stat-sub">Tracked end-to-end</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED / SEARCHED JOBS SECTION -->
+        <section class="section" id="featured-jobs">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2 id="jobsSectionHeading">Featured Job Listings</h2>
+                        <p id="jobsSectionSub">Hand-picked roles from leading employers</p>
+                    </div>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                        <button type="button" id="resetLandingFilterBtn" class="btn btn-secondary btn-sm" style="display:none;">Show Featured Only</button>
+                        <a href="/user.html" class="btn btn-outline btn-sm" id="exploreAllBtn">Explore All Jobs &rarr;</a>
+                    </div>
+                </div>
+                <div id="featuredJobsGrid" class="grid-3"></div>
+            </div>
+        </section>
+
+        <!-- POPULAR CATEGORIES -->
+        <section class="section section-muted" id="categories">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2>Popular Job Categories</h2>
+                        <p>Click a category to filter open opportunities immediately</p>
+                    </div>
+                </div>
+                <div id="categoriesGrid" class="grid-4"></div>
+            </div>
+        </section>
+
+        <!-- TOP COMPANIES -->
+        <section class="section" id="companies">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2>Top Hiring Companies</h2>
+                        <p>Discover organizations actively growing their teams</p>
+                    </div>
+                </div>
+                <div id="companiesGrid" class="grid-3"></div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="section section-muted" id="how-it-works">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2>How CareerBridge Works</h2>
+                        <p>A streamlined hiring experience for both job seekers and recruiters</p>
+                    </div>
+                </div>
+                <div class="grid-4">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Create Your Account</h3>
+                        <p style="color:var(--text-muted);margin-top:8px;font-size:0.92rem;">Sign up as a Job Seeker or Recruiter in seconds with encrypted authentication.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Search &amp; Filter</h3>
+                        <p style="color:var(--text-muted);margin-top:8px;font-size:0.92rem;">Combine title, company, location, salary, and experience filters to find ideal matches.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Apply with Resume</h3>
+                        <p style="color:var(--text-muted);margin-top:8px;font-size:0.92rem;">Upload your PDF or DOCX resume and submit your application directly to the hiring team.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h3>Track Every Stage</h3>
+                        <p style="color:var(--text-muted);margin-top:8px;font-size:0.92rem;">Watch real-time status updates from Pending to Shortlisted and Accepted.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="siteFooter"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/index.js"></script>
+</body>
+</html>

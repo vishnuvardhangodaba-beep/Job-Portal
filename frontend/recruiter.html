@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Dashboard | CareerBridge</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="siteNavbar"></div>
+
+    <main>
+        <section class="page-banner">
+            <div class="container page-banner-inner">
+                <div>
+                    <h1 id="recruiterHeading">Recruiter Dashboard</h1>
+                    <p>Manage your company profile, publish vacancies, and review applicants</p>
+                </div>
+                <a href="/candidates.html" class="btn btn-outline" style="background:#fff;">Manage Candidates &rarr;</a>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="stats-grid" style="margin-bottom:26px;">
+                <div class="stat-card">
+                    <div class="stat-label">My Job Postings</div>
+                    <div class="stat-value" id="statMyJobs">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Applicants</div>
+                    <div class="stat-value" id="statTotalApplicants">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Shortlisted</div>
+                    <div class="stat-value" id="statShortlisted">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Accepted</div>
+                    <div class="stat-value" id="statAccepted">0</div>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button type="button" class="tab-btn active" data-tab="jobsTab">My Job Listings</button>
+                <button type="button" class="tab-btn" data-tab="postJobTab">Post New Job</button>
+                <button type="button" class="tab-btn" data-tab="companyTab">Company Profile</button>
+            </div>
+
+            <!-- TAB 1: MY JOB LISTINGS -->
+            <section id="jobsTab" class="tab-panel">
+                <div id="recruiterJobsWrap"></div>
+            </section>
+
+            <!-- TAB 2: POST NEW JOB -->
+            <section id="postJobTab" class="tab-panel" style="display:none;">
+                <div class="card">
+                    <h2 style="margin-bottom:16px;">Post a New Job Vacancy</h2>
+                    <div id="postJobAlert"></div>
+                    <form id="postJobForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="jobTitle">Job Title *</label>
+                                <input type="text" id="jobTitle" class="form-control" placeholder="e.g. Full-Stack Engineer" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="jobCategory">Category *</label>
+                                <select id="jobCategory" class="form-control" required>
+                                    <option value="IT & Software">IT &amp; Software</option>
+                                    <option value="Design">Design</option>
+                                    <option value="Data Science">Data Science</option>
+                                    <option value="Marketing">Marketing</option>
+                                    <option value="Finance">Finance</option>
+                                    <option value="Operations">Operations</option>
+                                    <option value="Healthcare">Healthcare</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="jobType">Employment Type *</label>
+                                <select id="jobType" class="form-control" required>
+                                    <option value="Full-time">Full-time</option>
+                                    <option value="Part-time">Part-time</option>
+                                    <option value="Internship">Internship</option>
+                                    <option value="Contract">Contract</option>
+                                    <option value="Remote">Remote</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="jobExperience">Experience Level *</label>
+                                <select id="jobExperience" class="form-control" required>
+                                    <option value="Entry Level">Entry Level</option>
+                                    <option value="Mid Level">Mid Level</option>
+                                    <option value="Senior Level">Senior Level</option>
+                                    <option value="Lead">Lead</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="jobLocation">Location *</label>
+                                <input type="text" id="jobLocation" class="form-control" placeholder="e.g. Bangalore or Remote" required>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="jobSalaryMin">Min Salary (LPA) *</label>
+                                <input type="number" id="jobSalaryMin" class="form-control" min="0" value="6" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="jobSalaryMax">Max Salary (LPA) *</label>
+                                <input type="number" id="jobSalaryMax" class="form-control" min="0" value="10" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="jobSalaryDisplay">Salary Display Label</label>
+                                <input type="text" id="jobSalaryDisplay" class="form-control" placeholder="e.g. 6 - 10 LPA">
+                            </div>
+                            <div class="form-group">
+                                <label for="jobDeadline">Application Deadline *</label>
+                                <input type="date" id="jobDeadline" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jobSkills">Required Skills (comma-separated) *</label>
+                            <input type="text" id="jobSkills" class="form-control" placeholder="JavaScript, Node.js, SQL, HTML5, CSS3" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jobQualifications">Required Qualifications *</label>
+                            <input type="text" id="jobQualifications" class="form-control" placeholder="B.Tech / B.E. in Computer Science or equivalent experience" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jobDescription">Job Description *</label>
+                            <textarea id="jobDescription" class="form-control" placeholder="Describe responsibilities, team culture, and expectations (min 20 characters)..." required></textarea>
+                        </div>
+
+                        <button type="submit" id="postJobBtn" class="btn btn-primary">Publish Job Vacancy</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- TAB 3: COMPANY PROFILE -->
+            <section id="companyTab" class="tab-panel" style="display:none;">
+                <div class="card">
+                    <h2 style="margin-bottom:16px;">Company Profile</h2>
+                    <div id="companyAlert"></div>
+                    <form id="companyForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="compName">Company Name *</label>
+                                <input type="text" id="compName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="compIndustry">Industry</label>
+                                <input type="text" id="compIndustry" class="form-control" placeholder="e.g. IT & Software">
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="compLocation">Headquarters / Location</label>
+                                <input type="text" id="compLocation" class="form-control" placeholder="e.g. Bangalore, India">
+                            </div>
+                            <div class="form-group">
+                                <label for="compSize">Company Size</label>
+                                <input type="text" id="compSize" class="form-control" placeholder="e.g. 500 - 1,000 Employees">
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="compWebsite">Website URL</label>
+                                <input type="url" id="compWebsite" class="form-control" placeholder="https://example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="compLogoUrl">Logo URL (optional)</label>
+                                <input type="url" id="compLogoUrl" class="form-control" placeholder="https://example.com/logo.png">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="compDescription">Company Description</label>
+                            <textarea id="compDescription" class="form-control" placeholder="Describe your company mission, products, and work environment..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Company Profile</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- EDIT JOB MODAL -->
+    <div id="editJobModal" class="modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>Edit Job Posting</h2>
+                <button type="button" class="modal-close" id="closeEditModal">&times;</button>
+            </div>
+            <form id="editJobForm">
+                <input type="hidden" id="editJobId">
+                <div class="form-group">
+                    <label for="editTitle">Job Title *</label>
+                    <input type="text" id="editTitle" class="form-control" required>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editCategory">Category *</label>
+                        <select id="editCategory" class="form-control" required>
+                            <option value="IT & Software">IT &amp; Software</option>
+                            <option value="Design">Design</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Operations">Operations</option>
+                            <option value="Healthcare">Healthcare</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editStatus">Status *</label>
+                        <select id="editStatus" class="form-control" required>
+                            <option value="Open">Open</option>
+                            <option value="Closed">Closed</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editType">Employment Type *</label>
+                        <select id="editType" class="form-control" required>
+                            <option value="Full-time">Full-time</option>
+                            <option value="Part-time">Part-time</option>
+                            <option value="Internship">Internship</option>
+                            <option value="Contract">Contract</option>
+                            <option value="Remote">Remote</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editExperience">Experience Level *</label>
+                        <select id="editExperience" class="form-control" required>
+                            <option value="Entry Level">Entry Level</option>
+                            <option value="Mid Level">Mid Level</option>
+                            <option value="Senior Level">Senior Level</option>
+                            <option value="Lead">Lead</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editLocation">Location *</label>
+                        <input type="text" id="editLocation" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDeadline">Deadline *</label>
+                        <input type="date" id="editDeadline" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editSalaryMin">Min Salary (LPA)</label>
+                        <input type="number" id="editSalaryMin" class="form-control" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editSalaryMax">Max Salary (LPA)</label>
+                        <input type="number" id="editSalaryMax" class="form-control" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editSalaryDisplay">Salary Display</label>
+                        <input type="text" id="editSalaryDisplay" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editSkills">Required Skills *</label>
+                    <input type="text" id="editSkills" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="editQualifications">Qualifications *</label>
+                    <input type="text" id="editQualifications" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="editDescription">Description *</label>
+                    <textarea id="editDescription" class="form-control" required></textarea>
+                </div>
+                <div style="display:flex;gap:10px;justify-content:flex-end;">
+                    <button type="button" class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="siteFooter"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/recruiter.js"></script>
+</body>
+</html>

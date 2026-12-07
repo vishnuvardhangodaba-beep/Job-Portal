@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | CareerBridge Job Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="siteNavbar"></div>
+
+    <main class="auth-wrapper">
+        <div class="auth-card" style="max-width:520px;">
+            <div class="auth-header">
+                <h1>Create Your Account</h1>
+                <p>Join CareerBridge as a Job Seeker or Recruiter</p>
+            </div>
+
+            <div id="authAlert"></div>
+
+            <div class="role-switcher" id="roleSwitcher">
+                <div class="role-option active" data-role="seeker">&#128100; Job Seeker</div>
+                <div class="role-option" data-role="recruiter">&#127970; Recruiter</div>
+            </div>
+
+            <form id="registerForm">
+                <input type="hidden" id="regRole" value="seeker">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="regFullName">Full Name</label>
+                        <input type="text" id="regFullName" class="form-control" placeholder="e.g. Riya Patel" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regUsername">Username</label>
+                        <input type="text" id="regUsername" class="form-control" placeholder="e.g. riya_dev" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" class="form-control" placeholder="riya@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regPassword">Password (min 6 characters)</label>
+                    <input type="password" id="regPassword" class="form-control" placeholder="Create a strong password" minlength="6" required>
+                </div>
+
+                <div id="recruiterFields" style="display:none;padding:14px;background:var(--surface-muted);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:14px;">
+                    <div style="font-weight:700;font-size:0.9rem;color:var(--primary-deep);margin-bottom:10px;">Company Details</div>
+                    <div class="form-group">
+                        <label for="regCompanyName">Company Name</label>
+                        <input type="text" id="regCompanyName" class="form-control" placeholder="e.g. TechNova Labs">
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="regCompanyLocation">Company Location</label>
+                            <input type="text" id="regCompanyLocation" class="form-control" placeholder="e.g. Bangalore">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="regCompanyIndustry">Industry</label>
+                            <select id="regCompanyIndustry" class="form-control">
+                                <option value="IT & Software">IT &amp; Software</option>
+                                <option value="Design">Design</option>
+                                <option value="Data Science">Data Science</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Finance">Finance</option>
+                                <option value="Operations">Operations</option>
+                                <option value="Healthcare">Healthcare</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-block">Create Account</button>
+            </form>
+
+            <p style="text-align:center;margin-top:18px;font-size:0.92rem;color:var(--text-muted);">
+                Already have an account? <a href="/login.html" style="font-weight:600;">Sign in here</a>
+            </p>
+        </div>
+    </main>
+
+    <div id="siteFooter"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+</body>
+</html>

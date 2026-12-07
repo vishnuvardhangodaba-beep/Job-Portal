@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications | CareerBridge</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="siteNavbar"></div>
+
+    <main>
+        <section class="page-banner">
+            <div class="container page-banner-inner">
+                <div>
+                    <h1>My Applications</h1>
+                    <p>Track your application history and live recruiter status updates</p>
+                </div>
+                <a href="/user.html" class="btn btn-outline" style="background:#fff;">Find More Jobs</a>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="filter-bar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+                <div>
+                    <strong>Filter by Status:</strong>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;" id="statusFilterButtons">
+                    <button type="button" class="btn btn-primary btn-sm status-filter" data-status="All">All</button>
+                    <button type="button" class="btn btn-secondary btn-sm status-filter" data-status="Pending">Pending</button>
+                    <button type="button" class="btn btn-secondary btn-sm status-filter" data-status="Shortlisted">Shortlisted</button>
+                    <button type="button" class="btn btn-secondary btn-sm status-filter" data-status="Accepted">Accepted</button>
+                    <button type="button" class="btn btn-secondary btn-sm status-filter" data-status="Rejected">Rejected</button>
+                </div>
+            </div>
+
+            <div id="applicationsTableWrap"></div>
+        </div>
+    </main>
+
+    <div id="siteFooter"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/applications.js"></script>
+</body>
+</html>

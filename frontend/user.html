@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Seeker Dashboard | CareerBridge</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="siteNavbar"></div>
+
+    <main>
+        <section class="page-banner">
+            <div class="container page-banner-inner">
+                <div>
+                    <h1 id="welcomeHeading">Job Seeker Dashboard</h1>
+                    <p>Search, filter, bookmark, and apply to verified job openings</p>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <a href="/saved-jobs.html" class="btn btn-outline" style="background:#fff;">Saved Jobs</a>
+                    <a href="/applications.html" class="btn btn-outline" style="background:#fff;">My Applications</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="stats-grid" style="margin-bottom:26px;">
+                <div class="stat-card">
+                    <div class="stat-label">Available Jobs</div>
+                    <div class="stat-value" id="availableJobsCount">0</div>
+                    <div class="stat-sub">Matching current filters</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Saved Jobs</div>
+                    <div class="stat-value" id="savedCount">0</div>
+                    <div class="stat-sub"><a href="/saved-jobs.html">View bookmarked &rarr;</a></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Applied Jobs</div>
+                    <div class="stat-value" id="appliedCount">0</div>
+                    <div class="stat-sub"><a href="/applications.html">Track status &rarr;</a></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Shortlisted / Accepted</div>
+                    <div class="stat-value" id="shortlistedCount">0</div>
+                    <div class="stat-sub">Positive recruiter responses</div>
+                </div>
+            </div>
+
+            <!-- MULTI-FILTER SEARCH BAR -->
+            <form id="jobFilterForm" class="filter-bar">
+                <div class="filter-grid">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="filterQuery">Job Title / Skills</label>
+                        <input type="text" id="filterQuery" class="form-control" placeholder="e.g. Frontend, Python">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="filterCompany">Company</label>
+                        <input type="text" id="filterCompany" class="form-control" placeholder="e.g. Google, Microsoft">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="filterLocation">Location</label>
+                        <input type="text" id="filterLocation" class="form-control" placeholder="e.g. Bangalore, Remote">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="filterCategory">Category</label>
+                        <select id="filterCategory" class="form-control">
+                            <option value="All">All Categories</option>
+                            <option value="IT & Software">IT &amp; Software</option>
+                            <option value="Design">Design</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Operations">Operations</option>
+                            <option value="Healthcare">Healthcare</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="filterType">Employment Type</label>
+                        <select id="filterType" class="form-control">
+                            <option value="All">All Types</option>
+                            <option value="Full-time">Full-time</option>
+                            <option value="Part-time">Part-time</option>
+                            <option value="Internship">Internship</option>
+                            <option value="Contract">Contract</option>
+                            <option value="Remote">Remote</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="filterExperience">Experience Level</label>
+                        <select id="filterExperience" class="form-control">
+                            <option value="All">All Levels</option>
+                            <option value="Entry Level">Entry Level</option>
+                            <option value="Mid Level">Mid Level</option>
+                            <option value="Senior Level">Senior Level</option>
+                            <option value="Lead">Lead</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="filterSalary">Minimum Salary</label>
+                        <select id="filterSalary" class="form-control">
+                            <option value="0">Any Salary</option>
+                            <option value="4">4+ LPA</option>
+                            <option value="6">6+ LPA</option>
+                            <option value="10">10+ LPA</option>
+                            <option value="15">15+ LPA</option>
+                            <option value="20">20+ LPA</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="filterSort">Sort By</label>
+                        <select id="filterSort" class="form-control">
+                            <option value="newest">Newest First</option>
+                            <option value="salary_high">Highest Salary</option>
+                            <option value="salary_low">Lowest Salary</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap;">
+                    <button type="button" id="clearFiltersBtn" class="btn btn-secondary btn-sm">Reset Filters</button>
+                    <button type="submit" class="btn btn-primary btn-sm">Apply Filters</button>
+                </div>
+            </form>
+
+            <div id="jobContainer" class="grid-3"></div>
+        </div>
+    </main>
+
+    <div id="siteFooter"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/user.js"></script>
+</body>
+</html>

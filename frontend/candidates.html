@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Management | CareerBridge</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="siteNavbar"></div>
+
+    <main>
+        <section class="page-banner">
+            <div class="container page-banner-inner">
+                <div>
+                    <h1>Candidate Management</h1>
+                    <p>Review resumes, candidate details, and update application statuses</p>
+                </div>
+                <a href="/recruiter.html" class="btn btn-outline" style="background:#fff;">&larr; Recruiter Dashboard</a>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="filter-bar">
+                <div class="filter-grid">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="candJobFilter">Filter by Job Posting</label>
+                        <select id="candJobFilter" class="form-control">
+                            <option value="">All My Job Postings</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="candStatusFilter">Filter by Status</label>
+                        <select id="candStatusFilter" class="form-control">
+                            <option value="All">All Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Shortlisted">Shortlisted</option>
+                            <option value="Accepted">Accepted</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="candidatesContainer"></div>
+        </div>
+    </main>
+
+    <!-- CANDIDATE DETAILS MODAL -->
+    <div id="candidateModal" class="modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 id="candModalName">Candidate Details</h2>
+                <button type="button" class="modal-close" id="closeCandModal">&times;</button>
+            </div>
+            <div id="candModalBody"></div>
+        </div>
+    </div>
+
+    <div id="siteFooter"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/candidates.js"></script>
+</body>
+</html>

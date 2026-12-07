@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | CareerBridge</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="siteNavbar"></div>
+
+    <main>
+        <section class="page-banner">
+            <div class="container page-banner-inner">
+                <div>
+                    <h1>Admin Control Center</h1>
+                    <p>Monitor platform metrics, manage users &amp; recruiters, moderate job postings, and track applications</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="stats-grid" style="margin-bottom:28px;">
+                <div class="stat-card">
+                    <div class="stat-label">Total Users</div>
+                    <div class="stat-value" id="adminTotalUsers">0</div>
+                    <div class="stat-sub" id="adminSeekersSub">0 Job Seekers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Recruiters</div>
+                    <div class="stat-value" id="adminTotalRecruiters">0</div>
+                    <div class="stat-sub" id="adminCompaniesSub">0 Companies</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Jobs</div>
+                    <div class="stat-value" id="adminTotalJobs">0</div>
+                    <div class="stat-sub" id="adminOpenJobsSub">0 Open</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Applications</div>
+                    <div class="stat-value" id="adminTotalApps">0</div>
+                    <div class="stat-sub" id="adminAppsSub">0 Accepted</div>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button type="button" class="tab-btn active" data-tab="usersTab">Users &amp; Recruiters</button>
+                <button type="button" class="tab-btn" data-tab="adminJobsTab">All Job Postings</button>
+                <button type="button" class="tab-btn" data-tab="adminAppsTab">Monitor Applications</button>
+            </div>
+
+            <!-- USERS TAB -->
+            <section id="usersTab" class="tab-panel">
+                <div class="filter-bar">
+                    <div class="filter-grid">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="adminUserSearch">Search User</label>
+                            <input type="text" id="adminUserSearch" class="form-control" placeholder="Name, username, or email">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="adminUserRole">Role</label>
+                            <select id="adminUserRole" class="form-control">
+                                <option value="All">All Roles</option>
+                                <option value="seeker">Job Seeker</option>
+                                <option value="recruiter">Recruiter</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div id="adminUsersWrap"></div>
+            </section>
+
+            <!-- JOBS TAB -->
+            <section id="adminJobsTab" class="tab-panel" style="display:none;">
+                <div id="adminJobsWrap"></div>
+            </section>
+
+            <!-- APPLICATIONS TAB -->
+            <section id="adminAppsTab" class="tab-panel" style="display:none;">
+                <div id="adminAppsWrap"></div>
+            </section>
+        </div>
+    </main>
+
+    <div id="siteFooter"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>
