@@ -5,11 +5,40 @@ const session = require('express-session');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DEFAULT_DB_PATH = path.join(ROOT_DIR, 'database', 'job_portal.db');
+const DEFAULT_UPLOAD_DIR = path.join(ROOT_DIR, 'backend', 'uploads');
 const SCHEMA_PATH = path.join(ROOT_DIR, 'database', 'schema.sql');
 
+function resolveFromRoot(targetPath) {
+    return path.isAbsolute(targetPath) ? targetPath : path.resolve(ROOT_DIR, targetPath);
+}
+
+function resolveStorageDir() {
+    const raw = (process.env.STORAGE_DIR || '').trim();
+    return raw ? resolveFromRoot(raw) : null;
+}
+
 function resolveDbPath() {
-    const raw = process.env.DB_PATH || DEFAULT_DB_PATH;
-    return path.isAbsolute(raw) ? raw : path.resolve(ROOT_DIR, raw);
+    const rawDb = (process.env.DB_PATH || '').trim();
+    if (rawDb) {
+        return resolveFromRoot(rawDb);
+    }
+    const storageDir = resolveStorageDir();
+    if (storageDir) {
+        return path.join(storageDir, 'database', 'job_portal.db');
+    }
+    return DEFAULT_DB_PATH;
+}
+
+function resolveUploadDir() {
+    const rawUpload = (process.env.UPLOAD_DIR || '').trim();
+    if (rawUpload) {
+        return resolveFromRoot(rawUpload);
+    }
+    const storageDir = resolveStorageDir();
+    if (storageDir) {
+        return path.join(storageDir, 'uploads');
+    }
+    return DEFAULT_UPLOAD_DIR;
 }
 
 let dbInstance = null;
@@ -126,6 +155,8 @@ class SQLiteSessionStore extends session.Store {
 module.exports = {
     getDb,
     closeDb,
+    resolveStorageDir,
     resolveDbPath,
+    resolveUploadDir,
     SQLiteSessionStore
 };

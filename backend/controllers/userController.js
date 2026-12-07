@@ -1,12 +1,21 @@
 const fs = require('fs');
 const path = require('path');
 const bcrypt = require('bcrypt');
-const { getDb } = require('../database');
-const { UPLOAD_DIR } = require('../middleware/upload');
+const { getDb, resolveUploadDir } = require('../database');
 const { sanitizeText, isValidEmail } = require('../middleware/validate');
 const { formatUserResponse } = require('./authController');
 
 const SALT_ROUNDS = 10;
+
+function cleanupUploadedFile(file) {
+    if (file && file.path && fs.existsSync(file.path)) {
+        try {
+            fs.unlinkSync(file.path);
+        } catch (_) {
+            // ignore cleanup errors
+        }
+    }
+}
 
 function getProfile(req, res) {
     const db = getDb();
@@ -30,9 +39,11 @@ function updateProfile(req, res) {
         const bio = sanitizeText(req.body.bio, 1500);
 
         if (!full_name || full_name.length < 2) {
+            cleanupUploadedFile(req.file);
             return res.status(400).json({ error: 'Full name must be at least 2 characters.' });
         }
         if (!isValidEmail(email)) {
+            cleanupUploadedFile(req.file);
             return res.status(400).json({ error: 'Please provide a valid email address.' });
         }
 
@@ -40,6 +51,7 @@ function updateProfile(req, res) {
             .prepare('SELECT id FROM users WHERE LOWER(email) = LOWER(?) AND id != ?')
             .get(email, req.user.id);
         if (emailOwner) {
+            cleanupUploadedFile(req.file);
             return res.status(409).json({ error: 'Another account already uses this email address.' });
         }
 
@@ -82,6 +94,7 @@ function updateProfile(req, res) {
             user: formatUserResponse(updated, company)
         });
     } catch (err) {
+        cleanupUploadedFile(req.file);
         console.error('updateProfile error:', err);
         return res.status(500).json({ error: 'Failed to update profile.' });
     }
@@ -131,7 +144,7 @@ function downloadProfileResume(req, res) {
         }
 
         const safeFile = path.basename(user.resume_path);
-        const fullPath = path.join(UPLOAD_DIR, safeFile);
+        const fullPath = path.join(resolveUploadDir(), safeFile);
         if (!fs.existsSync(fullPath)) {
             return res.status(404).json({ error: 'Resume file missing on server.' });
         }

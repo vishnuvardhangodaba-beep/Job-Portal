@@ -168,11 +168,19 @@
         renderNavbar('home', currentAuth);
         renderFooter();
 
-        if (currentAuth && currentAuth.authenticated && currentAuth.user.role !== 'seeker') {
-            const exploreBtn = document.getElementById('exploreAllBtn');
-            if (exploreBtn) {
+        const exploreBtn = document.getElementById('exploreAllBtn');
+        if (exploreBtn) {
+            if (currentAuth && currentAuth.authenticated && currentAuth.user.role !== 'seeker') {
                 exploreBtn.href = currentAuth.user.role === 'recruiter' ? '/recruiter.html' : '/admin.html';
                 exploreBtn.textContent = 'Go to Dashboard →';
+            } else if (!currentAuth || !currentAuth.authenticated) {
+                exploreBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.getElementById('jobsSectionHeading').textContent = 'All Open Job Listings';
+                    document.getElementById('jobsSectionSub').textContent = 'Showing every active vacancy across CareerBridge';
+                    document.getElementById('resetLandingFilterBtn').style.display = 'inline-flex';
+                    loadLandingJobs({});
+                });
             }
         }
 

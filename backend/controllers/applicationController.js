@@ -1,7 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { getDb } = require('../database');
-const { UPLOAD_DIR } = require('../middleware/upload');
+const { getDb, resolveUploadDir } = require('../database');
 const { sanitizeText, isValidEmail, isValidUrl, parsePositiveInt } = require('../middleware/validate');
 
 const VALID_STATUSES = new Set(['Pending', 'Shortlisted', 'Rejected', 'Accepted']);
@@ -71,7 +70,7 @@ function applyForJob(req, res) {
             resumeFilename = req.file.filename;
             resumeOriginalName = sanitizeText(req.file.originalname, 200);
         } else if (useProfileResume && req.user.resume_path) {
-            const profileResumeFile = path.join(UPLOAD_DIR, path.basename(req.user.resume_path));
+            const profileResumeFile = path.join(resolveUploadDir(), path.basename(req.user.resume_path));
             if (fs.existsSync(profileResumeFile)) {
                 resumeFilename = path.basename(req.user.resume_path);
                 resumeOriginalName = req.user.resume_original_name || resumeFilename;
@@ -271,7 +270,7 @@ function downloadResume(req, res) {
         }
 
         const safeFile = path.basename(appRow.resume_path);
-        const fullPath = path.join(UPLOAD_DIR, safeFile);
+        const fullPath = path.join(resolveUploadDir(), safeFile);
         if (!fs.existsSync(fullPath)) {
             return res.status(404).json({ error: 'Resume file not found on server.' });
         }

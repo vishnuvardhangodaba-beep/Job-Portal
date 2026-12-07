@@ -3,13 +3,15 @@ const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
 
-// Use an isolated temporary database for automated testing so dev DB stays clean
-const TEST_DB_PATH = path.join(os.tmpdir(), `job_portal_test_${Date.now()}.db`);
-process.env.DB_PATH = TEST_DB_PATH;
+// Use an isolated temporary STORAGE_DIR for automated testing so dev DB & uploads stay clean
+const TEST_STORAGE_DIR = path.join(os.tmpdir(), `job_portal_test_storage_${Date.now()}`);
+process.env.STORAGE_DIR = TEST_STORAGE_DIR;
+delete process.env.DB_PATH;
+delete process.env.UPLOAD_DIR;
 process.env.SESSION_SECRET = 'test_secret_key_12345';
 process.env.NODE_ENV = 'test';
 
-const { closeDb } = require('../backend/database');
+const { closeDb, resolveDbPath, resolveUploadDir } = require('../backend/database');
 const { seedDatabase } = require('../backend/initDb');
 const { createApp } = require('../backend/server');
 
@@ -56,7 +58,7 @@ class CookieJarClient {
 function startTestServer() {
     const app = createApp();
     return new Promise((resolve) => {
-        const server = app.listen(0, () => {
+        const server = app.listen(0, '0.0.0.0', () => {
             const { port } = server.address();
             resolve({ server, baseUrl: `http://127.0.0.1:${port}` });
         });
@@ -66,6 +68,9 @@ function startTestServer() {
 async function runTests() {
     let serverInfo = null;
     try {
+        assert.equal(resolveDbPath(), path.join(TEST_STORAGE_DIR, 'database', 'job_portal.db'));
+        assert.equal(resolveUploadDir(), path.join(TEST_STORAGE_DIR, 'uploads'));
+
         await seedDatabase({ forceReset: true });
         serverInfo = await startTestServer();
         const { baseUrl } = serverInfo;
@@ -74,6 +79,20 @@ async function runTests() {
         const seeker = new CookieJarClient(baseUrl);
         const recruiter = new CookieJarClient(baseUrl);
         const admin = new CookieJarClient(baseUrl);
+
+        // 0. Health check & malformed JSON error handling
+        console.log('Test 0: Health check & malformed JSON handling...');
+        const health = await visitor.request('/api/health');
+        assert.equal(health.status, 200);
+        assert.equal(health.data.status, 'ok');
+        assert.equal(health.data.database, 'connected');
+
+        const badJson = await visitor.request('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: '{bad-json'
+        });
+        assert.equal(badJson.status, 400);
 
         // 12. Unauthorized users attempting to access protected pages/APIs
         console.log('Test 12: Unauthorized access protection...');
@@ -238,6 +257,19 @@ async function runTests() {
         assert.equal(recApps.data.applications.length, 1);
         assert.equal(recApps.data.applications[0].applicant_name, 'Riya Verma');
 
+        // Verify resume uploaded into STORAGE_DIR/uploads
+        const uploadedFiles = fs.readdirSync(resolveUploadDir()).filter((f) => f.startsWith('resume-'));
+        assert.equal(uploadedFiles.length, 1);
+
+        // Verify profile validation cleanup does not leave orphaned upload
+        const badProfileForm = new FormData();
+        badProfileForm.append('full_name', 'A');
+        badProfileForm.append('email', 'invalid-email');
+        badProfileForm.append('resume', new Blob(['%PDF-1.4 orphan'], { type: 'application/pdf' }), 'orphan.pdf');
+        const badProfRes = await seeker.request('/api/users/profile', { method: 'PUT', body: badProfileForm });
+        assert.equal(badProfRes.status, 400);
+        assert.equal(fs.readdirSync(resolveUploadDir()).filter((f) => f.startsWith('resume-')).length, 1);
+
         // Verify resume download works for recruiter and returns 403 for unrelated user
         const resumeDownload = await recruiter.request(`/api/applications/${applicationId}/resume`);
         assert.equal(resumeDownload.status, 200);
@@ -344,22 +376,10 @@ async function runTests() {
             await new Promise((resolve) => serverInfo.server.close(resolve));
         }
         closeDb();
-        for (const suffix of ['', '-wal', '-shm']) {
-            if (fs.existsSync(`${TEST_DB_PATH}${suffix}`)) {
-                try {
-                    fs.unlinkSync(`${TEST_DB_PATH}${suffix}`);
-                } catch (_) {}
-            }
-        }
-        const uploadsDir = path.resolve(__dirname, '..', 'backend', 'uploads');
-        if (fs.existsSync(uploadsDir)) {
-            for (const f of fs.readdirSync(uploadsDir)) {
-                if (f !== '.gitkeep' && f.startsWith('resume-')) {
-                    try {
-                        fs.unlinkSync(path.join(uploadsDir, f));
-                    } catch (_) {}
-                }
-            }
+        if (fs.existsSync(TEST_STORAGE_DIR)) {
+            try {
+                fs.rmSync(TEST_STORAGE_DIR, { recursive: true, force: true });
+            } catch (_) {}
         }
     }
 }

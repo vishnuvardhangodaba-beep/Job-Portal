@@ -1,4 +1,6 @@
-require('dotenv').config();
+if (process.env.NODE_ENV !== 'test') {
+    require('dotenv').config();
+}
 const bcrypt = require('bcrypt');
 const { getDb, closeDb } = require('./database');
 

@@ -111,8 +111,32 @@ Job-Portal/
 
 ## Running Automated Tests
 
-Run the full end-to-end integration test suite (covers registration, auth, RBAC, job CRUD, search/filtering, resume upload, duplicate prevention, status updates, admin stats, and persistence across server restart):
+Run the full end-to-end integration test suite (covers registration, auth, RBAC, job CRUD, search/filtering, resume upload, duplicate prevention, status updates, admin stats, `STORAGE_DIR` persistence, and persistence across server restart):
 
 ```bash
 npm test
 ```
+
+## Production Deployment on Render
+
+CareerBridge is configured for deployment as a **Render Web Service** with a **Persistent Disk** so your SQLite database and uploaded candidate resumes survive redeploys and restarts.
+
+1. **Create a Render Web Service** connected to your GitHub repository:
+   - **Runtime**: `Node`
+   - **Build Command**: `npm install`
+   - **Start Command**: `npm start`
+   - **Health Check Path**: `/api/health`
+
+2. **Attach a Persistent Disk** (recommended for SQLite and resume uploads):
+   - **Mount Path**: `/var/data` (or any path matching `STORAGE_DIR`)
+   - *Note:* Render's free tier does not include persistent disks; use a paid Render instance with a Persistent Disk attached if you need data and uploaded resumes to persist across deploys.
+
+3. **Configure Environment Variables** in Render's **Environment** tab:
+   - `NODE_ENV` = `production`
+   - `SESSION_SECRET` = *(generate a long random secret string, 32+ characters)*
+   - `STORAGE_DIR` = `/var/data` *(matches your Render Persistent Disk mount path; stores SQLite in `/var/data/database/job_portal.db` and resumes in `/var/data/uploads/`)*
+   - `SEED_ADMIN_EMAIL` = *(your admin email)*
+   - `SEED_ADMIN_PASSWORD` = *(set a strong admin password before the first boot)*
+
+   *Note:* Render automatically injects `PORT` and the server binds to `0.0.0.0` (`process.env.HOST || '0.0.0.0'`). Existing SQLite data is never erased on redeploy or restart.
+

@@ -2,8 +2,9 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const multer = require('multer');
+const { resolveUploadDir } = require('../database');
 
-const UPLOAD_DIR = path.resolve(__dirname, '..', 'uploads');
+const UPLOAD_DIR = resolveUploadDir();
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 const ALLOWED_EXTENSIONS = new Set(['.pdf', '.doc', '.docx']);
@@ -18,8 +19,9 @@ const MAX_RESUME_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
-        fs.mkdirSync(UPLOAD_DIR, { recursive: true });
-        cb(null, UPLOAD_DIR);
+        const dir = resolveUploadDir();
+        fs.mkdirSync(dir, { recursive: true });
+        cb(null, dir);
     },
     filename: (req, file, cb) => {
         const ext = path.extname(file.originalname || '').toLowerCase();
@@ -51,6 +53,7 @@ const uploadResume = multer({
 
 module.exports = {
     UPLOAD_DIR,
+    getUploadDir: resolveUploadDir,
     MAX_RESUME_SIZE_BYTES,
     uploadResume
 };

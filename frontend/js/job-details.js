@@ -16,6 +16,19 @@
         renderNavbar('jobs', auth);
         renderFooter();
 
+        const backLink = document.getElementById('backLink');
+        if (backLink) {
+            if (auth.authenticated && auth.user && auth.user.role === 'seeker') {
+                backLink.href = '/user.html';
+            }
+            backLink.addEventListener('click', (e) => {
+                if (document.referrer && document.referrer.startsWith(window.location.origin) && window.history.length > 1) {
+                    e.preventDefault();
+                    window.history.back();
+                }
+            });
+        }
+
         const params = new URLSearchParams(window.location.search);
         const jobId = params.get('id');
         const container = document.getElementById('jobDetailsContainer');
